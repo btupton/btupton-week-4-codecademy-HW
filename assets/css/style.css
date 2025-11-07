@@ -1,0 +1,336 @@
+/* =========
+   Theme tokens – Hogwarts Edition with Glowing Flip Button
+========= */
+
+/* ====== Base Theme Tokens ====== */
+:root {
+  --grad-1: 0 0% 0%;
+  --grad-2: 0 0% 0%;
+  --grad-3: 0 0% 0%;
+  --surface: 0 0% 0% / 10%;
+  --glass: 0 0% 0% / 25%;
+  --border: 0 0% 100% / 15%;
+  --accent: 0 0% 100%;
+  --accent-ink: 0 0% 10%;
+}
+
+/* =========
+   House Themes
+========= */
+
+/* 🦁 Gryffindor – Deep Scarlet & Gold */
+.theme-gryffindor {
+  --grad-1: 350 80% 30%;
+  --grad-2: 15 90% 28%;
+  --grad-3: 25 70% 20%;
+  --accent: 45 95% 50%;
+  --accent-ink: 35 25% 12%;
+}
+
+/* 🦅 Ravenclaw – Midnight Blue & Bronze Elegance */
+.theme-ravenclaw {
+  --grad-1: 220 60% 25%;
+  --grad-2: 215 45% 20%;
+  --grad-3: 230 30% 15%;
+  --accent: 30 70% 45%;
+  --accent-ink: 25 25% 15%;
+}
+
+/* 🦡 Hufflepuff – Warm Gold & Charcoal */
+.theme-hufflepuff {
+  --grad-1: 50 100% 45%;
+  --grad-2: 40 90% 40%;
+  --grad-3: 30 70% 35%;
+  --accent: 55 100% 60%;
+  --accent-ink: 45 25% 10%;
+}
+
+/* 🐍 Slytherin – Emerald & Silver Shadows */
+.theme-slytherin {
+  --grad-1: 150 45% 35%;
+  --grad-2: 160 30% 25%;
+  --grad-3: 170 25% 20%;
+  --accent: 150 35% 55%;
+  --accent-ink: 160 20% 15%;
+}
+
+/* =========
+   Background + Header
+========= */
+.gradient-bg {
+  min-height: 100svh;
+  background: radial-gradient(
+      1200px 800px at 10% -10%,
+      hsl(var(--grad-3) / 0.35),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 700px at 110% 10%,
+      hsl(var(--grad-2) / 0.35),
+      transparent 60%
+    ),
+    linear-gradient(135deg, hsl(var(--grad-1)), hsl(var(--grad-2)));
+  transition: background 1s ease;
+}
+
+.header-glow {
+  background: linear-gradient(180deg, hsl(0 0% 100% / 0.08), transparent);
+  border-bottom: 1px solid hsl(var(--border));
+  backdrop-filter: blur(8px);
+}
+
+.logo-dot {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    hsl(var(--grad-1)),
+    hsl(var(--grad-2)),
+    hsl(var(--grad-3)),
+    hsl(var(--grad-1))
+  );
+  box-shadow: 0 0 18px hsl(var(--accent) / 0.7);
+  transition: box-shadow 1s ease;
+}
+
+/* =========
+   Progress
+========= */
+.progress-sheen {
+  background: hsl(0 0% 100% / 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px hsl(var(--border));
+}
+
+.bg-progress {
+  background: linear-gradient(90deg, hsl(var(--grad-3)), hsl(var(--grad-1)));
+  position: relative;
+}
+
+.bg-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(0 0% 100% / 0.25),
+    transparent
+  );
+  mix-blend-mode: overlay;
+  animation: sheen 2.4s linear infinite;
+}
+@keyframes sheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* =========
+   Card flip + glass style
+========= */
+.card-flip {
+  perspective: 1000px;
+}
+
+.card-flip .card-body {
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card-flip.is-flipped .card-body {
+  transform: rotateY(180deg);
+}
+
+.glass-card {
+  background: hsl(var(--surface));
+  border: 1px solid hsl(var(--border));
+  backdrop-filter: blur(10px);
+  color: hsl(45 90% 90%);
+  border-radius: 16px;
+}
+
+.glass-card:hover .card-body {
+  box-shadow: 0 20px 60px hsl(0 0% 0% / 0.45);
+}
+
+#card-text {
+  backface-visibility: hidden;
+  
+  /* Fixed dimensions */
+  width: 100%;          /* Or a fixed width like 300px */
+  height: 200px;        /* Set a fixed height suitable for your layout */
+  
+  /* Flexbox for centering */
+  display: flex;
+  justify-content: center; /* Horizontal center */
+  align-items: center;     /* Vertical center */
+  
+  /* Optional padding and spacing */
+  padding: 1rem;
+  box-sizing: border-box;
+
+  /* Make overflowing content scrollable */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* Optional styling */
+  font-family: 'Cinzel Decorative', serif; /* Unified wizardry font */
+  color: hsl(45 90% 90%);
+  text-align: center;
+  line-height: 1.4rem;
+
+  /* Prevent resizing */
+  resize: none;
+}
+
+
+
+/* =========================================
+   ✨ Fonts & Wizardry Style ✨
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&family=MedievalSharp&display=swap');
+
+/* Global body text */
+html, body {
+  font-family: 'Cinzel', serif;
+  color: hsl(45 90% 90%);
+  letter-spacing: 0.5px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings, flashcard titles, labels (Magical handwriting) */
+h1, h2, h3, h4, h5, h6,
+#card-text .title,
+.flashcard-label {
+  font-family: 'MedievalSharp', cursive;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Buttons, badges, and logo dots */
+.btn-ghost,
+.btn-accent,
+.side-pill,
+.logo-dot {
+  font-family: 'Cinzel Decorative', serif;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+/* =========
+   Ghost Button
+========= */
+.btn-ghost {
+  border-color: hsl(0 0% 100% / 0.4);
+  color: hsl(45 80% 90%);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+  background: hsl(0 0% 100% / 0.1);
+  border-color: hsl(0 0% 100% / 0.7);
+  box-shadow: 0 0 15px hsl(var(--accent) / 0.5);
+  color: hsl(var(--accent));
+}
+
+/* =========
+   ✨ Magical Flip Button ✨
+========= */
+.btn-accent {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.75rem;
+  color: hsl(0 0% 100%);
+  font-weight: 700;
+  text-transform: uppercase;
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--accent));
+  cursor: pointer;
+  background: hsl(var(--surface));
+  text-shadow: 0 0 8px hsl(var(--accent) / 0.8),
+               0 0 20px hsl(var(--accent) / 0.5);
+  box-shadow: 0 0 25px hsl(var(--accent) / 0.6),
+              inset 0 0 12px hsl(var(--accent) / 0.25);
+  animation: pulse-glow 3s ease-in-out infinite;
+  transition: all 0.35s ease;
+}
+
+.btn-accent:hover {
+  background: hsl(var(--accent) / 0.15);
+  box-shadow: 0 0 50px hsl(var(--accent) / 0.9),
+              0 0 120px hsl(var(--accent) / 0.5);
+  text-shadow: 0 0 25px hsl(var(--accent)),
+               0 0 60px hsl(var(--accent) / 0.7);
+  transform: scale(1.05);
+}
+
+.btn-accent:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 25px hsl(var(--accent) / 0.7),
+              inset 0 0 15px hsl(var(--accent) / 0.3);
+}
+
+/* 🔮 Pulsing Magic Glow Animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 25px hsl(var(--accent) / 0.4),
+                inset 0 0 10px hsl(var(--accent) / 0.2);
+    text-shadow: 0 0 8px hsl(var(--accent) / 0.8),
+                 0 0 18px hsl(var(--accent) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 55px hsl(var(--accent) / 0.9),
+                inset 0 0 20px hsl(var(--accent) / 0.4);
+    text-shadow: 0 0 20px hsl(var(--accent)),
+                 0 0 40px hsl(var(--accent) / 0.7);
+  }
+}
+
+/* =========
+   Side Badge (House tag)
+========= */
+.side-pill {
+  background: linear-gradient(90deg, hsl(var(--grad-1)), hsl(var(--grad-3)));
+  color: hsl(45 90% 90%);
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px hsl(0 0% 0% / 0.4),
+              0 0 15px hsl(var(--accent) / 0.5);
+  font-weight: 600;
+}
+
+/* =========
+   Focus Styles
+========= */
+#flashcard:focus {
+  outline: 3px solid hsl(var(--accent) / 0.7);
+  outline-offset: 4px;
+  box-shadow: 0 0 30px hsl(var(--accent) / 0.6);
+  transition: box-shadow 0.3s ease;
+}
+
+/* ===== Responsive adjustments ===== */
+body, .glass-card, .btn-accent, .side-pill {
+  font-size: clamp(0.9rem, 1vw + 0.5rem, 1.2rem);
+}
+
+.card-flip, .glass-card {
+  max-width: 90%;
+  margin: auto;
+}
+
+.btn-accent, .btn-ghost {
+  padding: clamp(0.5rem, 1vw, 0.9rem) clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (max-width: 480px) {
+  .side-pill {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
